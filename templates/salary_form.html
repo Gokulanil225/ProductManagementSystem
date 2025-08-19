@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Update Employee Salary</h1>
+<form method="POST">
+    <div class="form-group">
+        <label for="emp_id">Employee ID:</label>
+        <input type="number" class="form-control" id="emp_id" name="emp_id" required>
+    </div>
+    <div class="form-group">
+        <label for="new_salary">New Salary:</label>
+        <input type="number" class="form-control" id="new_salary" name="new_salary" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Salary</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Update Inventory</h1>
+<form method="POST">
+    <div class="form-group">
+        <label for="product_id">Product ID:</label>
+        <input type="number" class="form-control" id="product_id" name="product_id" required>
+    </div>
+    <div class="form-group">
+        <label for="quantity">Quantity Change:</label>
+        <input type="number" class="form-control" id="quantity" name="quantity" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Inventory</button>
+</form>
+{% endblock %}

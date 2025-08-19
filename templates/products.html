@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Product Management</h2>
+<div class="alert alert-info mb-3">
+    <h4>Active Database Triggers:</h4>
+    <ul>
+        <li><strong>Price Validation:</strong> Prevents negative prices (trg_ProductPriceCheck)</li>
+        <li><strong>Inventory Validation:</strong> Prevents negative stock (trg_NoNegativeInventory)</li>
+    </ul>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Add New Product</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add_product') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Product ID</label>
+                        <input type="number" class="form-control" name="product_id" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-control" name="product_name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Customer SSNO</label>
+                        <input type="text" class="form-control" name="customer_ssno">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Price</label>
+                        <input type="number" step="0.01" class="form-control" name="price" required>
+                        <small class="text-muted">Try entering a negative value to test the price trigger</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Responsible Employee</label>
+                        <select class="form-select" name="employee_id" required>
+                            {% for employee in employees %}
+                            <option value="{{ employee.EmployeeID }}">
+                                {{ employee.FirstName }} {{ employee.LastName }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <a href="{{ url_for('view_expensive_products') }}" class="btn btn-info">View Customers with Expensive Products</a>
+    <a href="{{ url_for('view_out_of_stock') }}" class="btn btn-warning">View Out of Stock Products</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Customer SSNO</th>
+            <th>Employee ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+        <tr>
+            <td>{{ product.ProductID }}</td>
+            <td>{{ product.ProductName }}</td>
+            <td>{{ product.ProductType }}</td>
+            <td>${{ "%.2f"|format(product.Price) }}</td>
+            <td>{{ product.CustomerSSNOToProduct }}</td>
+            <td>{{ product.EmployeeIDToProduct }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

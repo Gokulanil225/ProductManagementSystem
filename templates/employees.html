@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Employee List</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>SSNO</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Employee ID</th>
+            <th>Salary</th>
+            <th>Job Title</th>
+            <th>Department</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for employee in employees %}
+        <tr>
+            <td>{{ employee.SSNO }}</td>
+            <td>{{ employee.FirstName }}</td>
+            <td>{{ employee.LastName }}</td>
+            <td>{{ employee.PhoneNo }}</td>
+            <td>{{ employee.Email }}</td>
+            <td>{{ employee.EmployeeID }}</td>
+            <td>{{ employee.Salary }}</td>
+            <td>{{ employee.JobTitle }}</td>
+            <td>{{ employee.Department or 'N/A' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

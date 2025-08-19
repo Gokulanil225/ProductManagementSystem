@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Salary Update Result</h1>
+<div class="alert alert-success">
+    {% if result and result[0] %}
+        {{ result[0].Result }}
+    {% else %}
+        <div class="alert alert-warning">No result returned</div>
+    {% endif %}
+</div>
+<a href="{{ url_for('update_employee_salary') }}" class="btn btn-primary">Make Another Update</a>
+{% endblock %}

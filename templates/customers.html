@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Customer List</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>SSNO</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Customer ID</th>
+            <th>Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for customer in customers %}
+        <tr>
+            <td>{{ customer.SSNO }}</td>
+            <td>{{ customer.FirstName }}</td>
+            <td>{{ customer.LastName }}</td>
+            <td>{{ customer.PhoneNo }}</td>
+            <td>{{ customer.Email }}</td>
+            <td>{{ customer.CustomerID }}</td>
+            <td>{{ customer.Address }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
